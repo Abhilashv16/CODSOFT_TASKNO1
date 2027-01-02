@@ -1,4 +1,5 @@
 
+import numpy as np
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.pipeline import FeatureUnion
 
@@ -16,7 +17,8 @@ def create_feature_extractor() -> FeatureUnion:
         max_df=0.9,
         sublinear_tf=True,
         stop_words="english",
-        max_features=200_000
+        max_features=200_000,
+        dtype=np.float32
     )
 
     char_tfidf = TfidfVectorizer(
@@ -24,7 +26,8 @@ def create_feature_extractor() -> FeatureUnion:
         ngram_range=(3, 5),
         min_df=3,
         sublinear_tf=True,
-        max_features=200_000
+        max_features=200_000,
+        dtype=np.float32
     )
 
     feature_extractor = FeatureUnion([
